@@ -1,0 +1,385 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f4f6fb;
+  --foreground: #0d1728;
+  --card: #ffffff;
+  --card-foreground: #0d1728;
+  --popover: #ffffff;
+  --popover-foreground: #0d1728;
+  --muted: #f1f4f9;
+  --muted-foreground: #66738a;
+  --border: #e4e9f2;
+  --input: #dde4ef;
+  --primary: #2f5bff;
+  --primary-foreground: #ffffff;
+  --primary-soft: #eef2ff;
+  --secondary: #f2f5fa;
+  --secondary-foreground: #344054;
+  --accent: #eef2ff;
+  --accent-foreground: #1e45e8;
+  --success: #0f9f6e;
+  --success-soft: #e8f8f1;
+  --warning: #d97706;
+  --warning-soft: #fff6e6;
+  --danger: #e5484d;
+  --danger-soft: #fdeff0;
+  --info: #0ea5e9;
+  --info-soft: #eaf7fd;
+  --ring: #2f5bff;
+  --sidebar: #0b1324;
+  --sidebar-foreground: #e8edf6;
+  --sidebar-muted: #8494ad;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-active: rgba(93, 132, 255, 0.14);
+  --chart-1: #2f5bff;
+  --chart-2: #10b981;
+  --chart-3: #f59e0b;
+  --chart-4: #8b5cf6;
+  --chart-5: #06b6d4;
+  --chart-6: #f97316;
+  --chart-7: #ec4899;
+  --chart-8: #64748b;
+  --shadow-card: 0 1px 2px rgba(13, 23, 40, 0.04), 0 10px 30px -18px rgba(13, 23, 40, 0.14);
+  --shadow-elevated: 0 18px 48px -18px rgba(13, 23, 40, 0.22), 0 4px 12px -4px rgba(13, 23, 40, 0.08);
+}
+
+.dark {
+  --background: #080d17;
+  --foreground: #e8edf5;
+  --card: #0e1626;
+  --card-foreground: #e8edf5;
+  --popover: #101a2c;
+  --popover-foreground: #e8edf5;
+  --muted: #141e31;
+  --muted-foreground: #8b9ab3;
+  --border: #1c2940;
+  --input: #243149;
+  --primary: #5b82ff;
+  --primary-foreground: #071022;
+  --primary-soft: rgba(91, 130, 255, 0.12);
+  --secondary: #131d2f;
+  --secondary-foreground: #cbd5e5;
+  --accent: rgba(91, 130, 255, 0.12);
+  --accent-foreground: #9db4ff;
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.11);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.1);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.1);
+  --info: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.1);
+  --ring: #5b82ff;
+  --sidebar: #060b14;
+  --sidebar-foreground: #e8edf6;
+  --sidebar-muted: #7d8ca5;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --sidebar-active: rgba(91, 130, 255, 0.16);
+  --chart-1: #5b82ff;
+  --chart-2: #34d399;
+  --chart-3: #fbbf24;
+  --chart-4: #a78bfa;
+  --chart-5: #22d3ee;
+  --chart-6: #fb923c;
+  --chart-7: #f472b6;
+  --chart-8: #94a3b8;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.02), 0 18px 40px -28px rgba(0, 0, 0, 0.75);
+  --shadow-elevated: 0 20px 60px -24px rgba(0, 0, 0, 0.8), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Manrope Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: var(--shadow-card);
+  --shadow-elevated: var(--shadow-elevated);
+  --radius-4xl: 2rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    min-height: 100vh;
+  }
+
+  /* Implicit grid tracks never force the page wider than the viewport. */
+  .grid {
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    @apply font-display tracking-tight;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 24%, transparent);
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--muted-foreground) 28%, transparent);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .app-glow {
+    background-image:
+      radial-gradient(900px 420px at 15% -5%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 65%),
+      radial-gradient(700px 320px at 90% 0%, color-mix(in srgb, var(--chart-5) 5%, transparent), transparent 60%);
+  }
+
+  .sidebar-texture {
+    background-image:
+      radial-gradient(120% 60% at 0% 0%, rgba(79, 125, 255, 0.16), transparent 55%),
+      radial-gradient(80% 40% at 100% 100%, rgba(6, 182, 212, 0.09), transparent 60%);
+  }
+
+  .grid-dots {
+    background-image: radial-gradient(color-mix(in srgb, var(--muted-foreground) 18%, transparent) 0.7px, transparent 0.7px);
+    background-size: 18px 18px;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out both;
+  }
+  .animate-scale-in {
+    animation: scaleIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-slide-in {
+    animation: slideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--card) 65%, transparent),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite;
+  }
+  .animate-pulse-dot {
+    animation: pulseDot 2s infinite;
+  }
+
+  .stagger-1 {
+    animation-delay: 50ms;
+  }
+  .stagger-2 {
+    animation-delay: 100ms;
+  }
+  .stagger-3 {
+    animation-delay: 150ms;
+  }
+  .stagger-4 {
+    animation-delay: 200ms;
+  }
+  .stagger-5 {
+    animation-delay: 250ms;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 currentColor;
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 0 4px transparent;
+    opacity: 0.75;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+  }
+  aside,
+  header {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+
+  /* When a printable document dialog is open, print only that document. */
+  body:has(.print-area) > #root {
+    display: none !important;
+  }
+  body:has(.print-area) [role="dialog"] {
+    max-height: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  body:has(.print-area) [role="dialog"] > div:first-child,
+  body:has(.print-area) [role="dialog"] > div:last-child {
+    display: none !important;
+  }
+  body:has(.print-area) [role="dialog"] > div:nth-child(2) {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  body:has(.print-area) .print-area {
+    max-width: none !important;
+    width: 100% !important;
+  }
+}
